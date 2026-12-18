@@ -3767,3 +3767,9 @@ DONE:
 - Test reel unique autorise : succes formulaire, recu dans Gmail krodi2001@gmail.com ; 7 champs et Reply-To verifies. Aucun second envoi.
 - Prod FR desktop / EN mobile : AVIF, canonical, CSP, images, console et overflow PASS.
 - Mesures publiques Lighthouse : FR 86/91/80, EN 75. Seuil 90 non stabilise en production ; mesures locales 91x4. Essai de chargement differe sans gain, retire avant publication.
+
+## 2026-12-18 — Next sécurité, branche séparée
+- Branche codex/next-security-upgrade dans /tmp/aws-next-security. Aucun déploiement sécurité.
+- Next 16.4.3 -> 16.5.3 ; eslint-config-next aligné ; agentUpgrade security activé.
+- Contrôles : ESLint ciblé PASS ; typecheck PASS ; 25 tests Node PASS ; build QA PASS ; build Cloudflare PASS ; 45 tests E2E Chromium/Firefox/WebKit PASS après build SEO public.
+- Audit npm : avis Next disparu. Autres avis transitifs présents dans chaîne OpenNext/Wrangler ; non traités dans ce changement ciblé.
