@@ -7,10 +7,13 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/confiden
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
   const dict = getDictionary(locale);
-  return pageMetadata(locale, "/confidentialite", {
-    title: `${dict.confidentialite.titre} — Alfred Winner Services`,
-    description: dict.confidentialite.sections[0]?.paragraphes[0] ?? "",
-  });
+  return {
+    ...pageMetadata(locale, "/confidentialite", {
+      title: `${dict.confidentialite.titre} — Alfred Winner Services`,
+      description: dict.confidentialite.sections[0]?.paragraphes[0] ?? "",
+    }),
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function Confidentialite({ params }: PageProps<"/[locale]/confidentialite">) {

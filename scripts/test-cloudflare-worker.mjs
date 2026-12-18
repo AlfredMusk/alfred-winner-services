@@ -31,7 +31,7 @@ test("Official locale URLs and static assets never redirect to themselves", asyn
 test("Root uses the default locale; preview responses remain non-indexable", async () => {
   const { fetch } = setup();
   const root = await fetch("https://www.alfredwinnerservices.com/?x=1");
-  assert.equal(root.status, 307);
+  assert.equal(root.status, 308);
   assert.equal(root.headers.get("location"), "https://www.alfredwinnerservices.com/fr?x=1");
   const preview = await fetch("https://qa.example.workers.dev/fr");
   assert.equal(preview.headers.get("x-robots-tag"), "noindex, nofollow");

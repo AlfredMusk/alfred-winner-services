@@ -197,7 +197,7 @@ test("carousel cycles without layout shift and respects reduced motion", async (
 
 test("root, 404, robots, sitemap, API methods and production headers", async ({ request }) => {
   const root = await request.get("/", { maxRedirects: 0 });
-  expect(root.status()).toBe(307);
+  expect(root.status()).toBe(308);
   expect(new URL(root.headers().location, "http://127.0.0.1:3100").pathname).toBe("/fr");
   expect((await request.get("/fr/not-a-real-page")).status()).toBe(404);
   expect((await request.get("/api/contact")).status()).toBe(405);

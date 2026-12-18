@@ -36,7 +36,7 @@ function routeRequest(request: Request): Response | undefined {
     if (!firstSegment || !LOCALES.has(firstSegment)) {
       url.pathname = `/${DEFAULT_LOCALE}${url.pathname === "/" ? "" : url.pathname}`;
       return new Response(null, {
-        status: 307,
+        status: 308,
         headers: {
           Location: url.toString(),
           "Strict-Transport-Security": "max-age=2592000",
